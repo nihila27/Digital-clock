@@ -6,21 +6,11 @@ const dateEl = document.getElementById("date");
 
 function updateClock() {
 
-  const today = new Date();
+  const now = new Date();
 
-  const options = {
-    weekday: "long",
-    year: "numeric",
-    month: "long",
-    day: "numeric"
-  };
-
-  dateEl.innerText = today.toLocaleDateString("en-US", options);
-
-  let h = today.getHours();
-  let m = today.getMinutes();
-  let s = today.getSeconds();
-
+  let h = now.getHours();
+  let m = now.getMinutes();
+  let s = now.getSeconds();
   let ampm = "AM";
 
   if (h >= 12) {
@@ -39,7 +29,18 @@ function updateClock() {
   minuteEl.innerText = m;
   secondEl.innerText = s;
   ampmEl.innerText = ampm;
+
+  // Date display
+  const options = {
+    weekday: "long",
+    year: "numeric",
+    month: "long",
+    day: "numeric"
+  };
+
+  dateEl.innerText = now.toLocaleDateString(undefined, options);
+
+  setTimeout(updateClock, 1000);
 }
 
-setInterval(updateClock, 1000);
 updateClock();
