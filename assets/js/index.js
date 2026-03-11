@@ -6,35 +6,40 @@ const dateEl = document.getElementById("date");
 
 function updateClock() {
 
-const now = new Date();
+  const today = new Date();
 
-let h = now.getHours();
-let m = now.getMinutes();
-let s = now.getSeconds();
+  const options = {
+    weekday: "long",
+    year: "numeric",
+    month: "long",
+    day: "numeric"
+  };
 
-let ampm = "AM";
+  dateEl.innerText = today.toLocaleDateString("en-US", options);
 
-if (h >= 12) {
-ampm = "PM";
+  let h = today.getHours();
+  let m = today.getMinutes();
+  let s = today.getSeconds();
+
+  let ampm = "AM";
+
+  if (h >= 12) {
+    ampm = "PM";
+  }
+
+  if (h > 12) {
+    h = h - 12;
+  }
+
+  h = h < 10 ? "0" + h : h;
+  m = m < 10 ? "0" + m : m;
+  s = s < 10 ? "0" + s : s;
+
+  hourEl.innerText = h;
+  minuteEl.innerText = m;
+  secondEl.innerText = s;
+  ampmEl.innerText = ampm;
 }
 
-if (h > 12) {
-h = h - 12;
-}
-
-h = h < 10 ? "0" + h : h;
-m = m < 10 ? "0" + m : m;
-s = s < 10 ? "0" + s : s;
-
-hourEl.innerText = h;
-minuteEl.innerText = m;
-secondEl.innerText = s;
-ampmEl.innerText = ampm;
-
-const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
-dateEl.innerText = now.toLocaleDateString("en-US", options);
-
-setTimeout(updateClock, 1000);
-}
-
+setInterval(updateClock, 1000);
 updateClock();
